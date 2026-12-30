@@ -49,7 +49,7 @@ class Workflow(unittest.TestCase):
         b = jobs_block("build")
         self.assertLess(b.index("verify_public.py --package build/site"), b.index("upload-pages-artifact"))
         self.assertIn("needs: build", jobs_block("deploy"))
-        self.assertIn("verify_deploy.py", jobs_block("verify"))
+        self.assertIn("ensaio_injecao.py", jobs_block("verify"))   # ensaio: o envoltório delega a verify_deploy.py
 
     def test_recovery_jobs_minimal_and_never_old_version(self):
         rb, rd = jobs_block("recover-build"), jobs_block("recover-deploy")

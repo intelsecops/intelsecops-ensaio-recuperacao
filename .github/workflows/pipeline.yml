@@ -236,8 +236,10 @@ jobs:
           key: pipeline-state-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Verificar o site publicado (geração e SHA-256, com tolerância de CDN)
         id: verificar
+        env:
+          ENSAIO_INJECAO: ${{ vars.ENSAIO_INJECAO }}
         run: |
-          python ops/verify_deploy.py --url "${{ needs.deploy.outputs.url }}" \
+          python ops/ensaio_injecao.py --url "${{ needs.deploy.outputs.url }}" \
             --expected-generation "${{ needs.build.outputs.generation }}" --package site --state state
       # RC2 (item 6): confirmação ao monitor externo SÓ após a verificação pós-deploy aprovada da geração NOVA.
       # Execução dispensada, falha, recuperação (republica dado antigo) e rollback NUNCA contam como sucesso.
